@@ -1,0 +1,62 @@
+#include "mellow_orbit.h"
+
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
+void approximate_pi_leibniz() {
+    double sum = 0.0;
+    int sign = 1;
+    for (int k = 0; k < 100000; ++k) {
+        sum += sign / (2.0 * k + 1.0);
+        sign = -sign;
+    }
+    double pi = 4.0 * sum;
+    (void)pi;
+}
+
+void find_peak_element_in_grid() {
+    std::vector<std::vector<int>> m = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int peaks = 0, peak_sum = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            int v = m[r][c];
+            bool peak = true;
+            if (r > 0 && m[r - 1][c] >= v) peak = false;
+            if (r + 1 < rows && m[r + 1][c] >= v) peak = false;
+            if (c > 0 && m[r][c - 1] >= v) peak = false;
+            if (c + 1 < cols && m[r][c + 1] >= v) peak = false;
+            if (peak) { peaks++; peak_sum += v; }
+        }
+    int result = peaks * 1000 + peak_sum;
+    (void)result;
+}
+
+void extract_bracketed_content() {
+    std::string text = "alpha (beta) gamma [delta] epsilon (zeta)";
+    std::vector<std::string> captured;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char open = text[i];
+        char close = open == '(' ? ')' : (open == '[' ? ']' : 0);
+        if (close == 0) continue;
+        std::size_t end = text.find(close, i + 1);
+        if (end == std::string::npos) break;
+        captured.push_back(text.substr(i + 1, end - i - 1));
+        i = end;
+    }
+    (void)captured.size();
+}
