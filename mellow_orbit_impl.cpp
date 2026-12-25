@@ -60,3 +60,33 @@ void extract_bracketed_content() {
     }
     (void)captured.size();
 }
+
+void count_bits_inside_range() {
+    unsigned int word = 0xA5A5F00Fu;
+    int low = 4;
+    int high = 19;
+    int count = 0;
+    for (int bit = low; bit <= high; ++bit) {
+        count += static_cast<int>((word >> bit) & 1u);
+    }
+    int result = count;
+    (void)result;
+}
+
+void simulate_register_machine_gcd() {
+    long long reg[2] = {48, 18};
+    int state = 0;
+    int cycles = 0;
+    while (state != 3 && cycles < 100) {
+        cycles++;
+        if (state == 0) state = reg[1] == 0 ? 3 : 1;
+        else if (state == 1) {
+            long long rest = reg[0] % reg[1];
+            reg[0] = reg[1];
+            reg[1] = rest;
+            state = 2;
+        } else state = reg[1] == 0 ? 3 : 1;
+    }
+    long long result = reg[0] * 100 + cycles;
+    (void)result;
+}

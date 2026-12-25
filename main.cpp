@@ -11,6 +11,8 @@ int main() {
     approximate_pi_leibniz();
     find_peak_element_in_grid();
     extract_bracketed_content();
+    count_bits_inside_range();
+    simulate_register_machine_gcd();
     cobalt_spruce();
     placid_crescent();
     quiet_meadow();
