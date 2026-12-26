@@ -13,6 +13,8 @@ int main() {
     extract_bracketed_content();
     count_bits_inside_range();
     simulate_register_machine_gcd();
+    count_utf16_code_units();
+    compute_srtf_waiting();
     cobalt_spruce();
     placid_crescent();
     quiet_meadow();

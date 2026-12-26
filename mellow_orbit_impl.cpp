@@ -90,3 +90,42 @@ void simulate_register_machine_gcd() {
     long long result = reg[0] * 100 + cycles;
     (void)result;
 }
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}
+
+void compute_srtf_waiting() {
+    std::vector<int> arrival = {0, 2, 4, 5};
+    std::vector<int> remaining = {7, 4, 1, 4};
+    std::vector<int> burst = remaining;
+    int n = static_cast<int>(arrival.size());
+    int done = 0, t = 0, waiting = 0;
+    std::vector<int> completion(static_cast<std::size_t>(n), 0);
+    while (done < n && t < 500) {
+        int pick = -1;
+        for (int i = 0; i < n; ++i) {
+            if (arrival[i] <= t && remaining[i] > 0 && (pick < 0 || remaining[i] < remaining[pick])) pick = i;
+        }
+        if (pick >= 0) {
+            remaining[pick]--;
+            if (remaining[pick] == 0) { completion[pick] = t + 1; done++; }
+        }
+        t++;
+    }
+    for (int i = 0; i < n; ++i) waiting += completion[i] - arrival[i] - burst[i];
+    int result = waiting;
+    (void)result;
+}
